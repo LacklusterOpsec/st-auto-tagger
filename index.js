@@ -3,8 +3,8 @@ import { extension_settings, getContext, loadExtensionSettings } from "../../../
 import { importTags } from "../../../tags.js";
 
 // Endpoint for API call
-const API_ENDPOINT_SEARCH = "https://api.chub.ai/api/characters/search";
-const API_ENDPOINT_DOWNLOAD = "https://api.chub.ai/api/characters/download";
+const API_ENDPOINT_SEARCH = "https://gateway.chub.ai/api/characters/search";
+const API_ENDPOINT_DOWNLOAD = "https://gateway.chub.ai/api/characters/download";
 
 const defaultSettings = {
     useAltDescription: false,
@@ -166,7 +166,7 @@ async function fetchCharacterData(name, description) {
  * @returns {Promise<Object>} - A Promise that resolves to the downloaded character data.
  */
 async function downloadCharacterFallback(fullPath) {
-    const url = `https://api.chub.ai/api/characters/${fullPath}?full=true`;
+    const url = `https://gateway.chub.ai/api/characters/${fullPath}?full=true`;
 
     const response = await fetch(url, {
         method: "GET",
@@ -436,7 +436,7 @@ function addTags(characterTags, newTags) {
 async function editCharacterAttribute(value, field, avatar_url, ch_name) {
     if (value) {
         const headers = getRequestHeaders();
-        const response = await fetch("/editcharacterattribute", {
+        const response = await fetch("/api/characters/edit-attribute", {
             method: "POST",
             headers: headers,
             body: JSON.stringify({
